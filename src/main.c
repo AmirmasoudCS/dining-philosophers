@@ -19,13 +19,13 @@ static const strategy_t *strategies[] = {
     &ordered_strategy,
     &waiter_strategy,
 };
-#define NUM_STRATEGIES (sizeof strategies / sizeof strategies[0])
+#define NUM_STRATEGIES ((int)(sizeof strategies / sizeof strategies[0]))
 
 static void list_strategies(void)
 {
     puts("Available algorithms:");
-    for (size_t i = 0; i < NUM_STRATEGIES; i++)
-        printf("  %zu) %-8s - %s\n", i + 1, strategies[i]->name,
+    for (int i = 0; i < NUM_STRATEGIES; i++)
+        printf("  %d) %-8s - %s\n", i + 1, strategies[i]->name,
                strategies[i]->description);
 }
 
@@ -38,7 +38,7 @@ static void usage(const char *prog)
 
 static const strategy_t *find_strategy(const char *name)
 {
-    for (size_t i = 0; i < NUM_STRATEGIES; i++)
+    for (int i = 0; i < NUM_STRATEGIES; i++)
         if (strcmp(name, strategies[i]->name) == 0)
             return strategies[i];
     return NULL;
@@ -49,12 +49,12 @@ static const strategy_t *choose_from_menu(void)
     char line[64];
 
     list_strategies();
-    printf("Choose an algorithm (1-%zu): ", NUM_STRATEGIES);
+    printf("Choose an algorithm (1-%d): ", NUM_STRATEGIES);
     if (!fgets(line, sizeof line, stdin))
         return NULL;
 
     long choice = strtol(line, NULL, 10);
-    if (choice < 1 || (size_t)choice > NUM_STRATEGIES)
+    if (choice < 1 || choice > NUM_STRATEGIES)
         return NULL;
     return strategies[choice - 1];
 }
