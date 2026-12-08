@@ -1,5 +1,5 @@
 <div>
-    <img src="assets/dining_philosophers_table.svg" width=100%>
+    <img src="assets/dining_philosophers_table.svg" width=120%>
 </div>
 
 # dining-philosophers
