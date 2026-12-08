@@ -1,3 +1,7 @@
+<div>
+    <img src="assets/dining_philosophers_table.svg" width=100%>
+</div>
+
 # dining-philosophers
 
 A C implementation of the classic Dining Philosophers problem using POSIX threads, with three interchangeable solutions you can run and compare.
