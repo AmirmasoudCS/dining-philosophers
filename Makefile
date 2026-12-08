@@ -1,18 +1,27 @@
-CC      = gcc
-CFLAGS  = -std=c11 -Wall -Wextra -O2 -pthread
-TARGET  = dining
-SRCS    = main.c common.c naive.c ordered.c waiter.c
-OBJS    = $(SRCS:.c=.o)
+CC       = gcc
+CFLAGS   = -std=c11 -Wall -Wextra -O2 -pthread -Iinclude
+BUILD    = build
+TARGET   = $(BUILD)/dining
+
+SRCS     = $(wildcard src/*.c src/strategies/*.c)
+OBJS     = $(patsubst src/%.c,$(BUILD)/%.o,$(SRCS))
+DEPS     = $(OBJS:.o=.d)
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $(OBJS)
 
-%.o: %.c philosophers.h
-	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+test: $(TARGET)
+	bash tests/run_tests.sh $(TARGET)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -rf $(BUILD)
 
-.PHONY: all clean
+-include $(DEPS)
+
+.PHONY: all test clean
